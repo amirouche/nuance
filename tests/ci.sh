@@ -11,9 +11,9 @@
 # prompting: run it as root, or on macOS with Homebrew.
 set -eu
 cd "$(dirname "$0")/.."
-# The united under test: UNITED may name a generated single file.
-UNITED=${UNITED:-./united}
-export UNITED
+# The nuance under test: NUANCE may name a generated single file.
+NUANCE=${NUANCE:-./nuance}
+export NUANCE
 
 deps=
 git=
@@ -26,11 +26,11 @@ while [ $# -gt 0 ]; do
     shift
 done
 # shellcheck disable=SC2046
-[ $# -gt 0 ] || set -- $("$UNITED" available --all)
+[ $# -gt 0 ] || set -- $("$NUANCE" available --all)
 
 # Keep the specs this machine supports.
 supported() {
-    "$UNITED" available "$2" | grep -x "$1" >/dev/null
+    "$NUANCE" available "$2" | grep -x "$1" >/dev/null
 }
 specs=
 schemes=
@@ -55,8 +55,8 @@ fi
 
 if [ -n "$deps" ]; then
     # shellcheck disable=SC2086
-    packages=$("$UNITED" deps $schemes)
-    os=$("$UNITED" os)
+    packages=$("$NUANCE" deps $schemes)
+    os=$("$NUANCE" os)
     echo "* Installing system packages for $os: $packages"
     # shellcheck disable=SC2086
     case $os in
@@ -76,7 +76,7 @@ fi
 echo "* $(uname -srm), sh: $(readlink /bin/sh 2>/dev/null || echo /bin/sh)"
 failed=
 # shellcheck disable=SC2086
-"$UNITED" install $specs || failed=yes
+"$NUANCE" install $specs || failed=yes
 # Report on whatever did install, even if something failed.
 tests/selftest.sh || failed=yes
 [ -z "$failed" ]

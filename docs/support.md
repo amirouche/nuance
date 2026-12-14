@@ -7,11 +7,11 @@ checks that must fail.
 
 ## Stable channels
 
-CI run [46185882731](https://github.com/amirouche/united.scheme.rs/actions/runs/46185882731),
+CI run [46185882731](https://github.com/amirouche/nuance/actions/runs/46185882731),
 commit `2f7a2a5`, 2026-11-28. Linux is x86-64, FreeBSD amd64. Images
 named `latest` or `stable` move: the versions are those of that run
 (Alpine's is the one its image had in a local check the same day:
-3.24). `—` means united refuses to install it there, unless you pass
+3.24). `—` means nuance refuses to install it there, unless you pass
 `install --force`.
 
 | Scheme | Debian 13 | Ubuntu 24.04 | Fedora 45 | Alpine | macOS arm64 | FreeBSD 15.1 |
@@ -33,7 +33,7 @@ named `latest` or `stable` move: the versions are those of that run
 
 Why `—`:
 
-| Scheme | Reason united gives |
+| Scheme | Reason nuance gives |
 |---|---|
 | gerbil, not Linux | only recommended on Linux: elsewhere its build is very slow or does not finish |
 | larceny | binaries exist for x86-64 Linux and Apple silicon macOS only, and the Linux ones need glibc |
@@ -66,7 +66,7 @@ too.
 
 ## Allowed but never run
 
-united will try these; nobody has:
+nuance will try these; nobody has:
 
 - Linux on other than x86-64 (MIT's aarch64 download and its checksum
   have never been used);

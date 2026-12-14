@@ -3,18 +3,18 @@
 # Stable builds from cyclone-bootstrap, which ships the generated C.
 # Building from git needs an installed Cyclone, so cyclone@git
 # bootstraps with cyclone@stable.
-united_scheme_cyclone_stable=v0.36.0
-united_scheme_cyclone_url=https://github.com/justinethier/cyclone
-united_scheme_cyclone_bootstrap_url=https://github.com/justinethier/cyclone-bootstrap
+nuance_scheme_cyclone_stable=v0.36.0
+nuance_scheme_cyclone_url=https://github.com/justinethier/cyclone
+nuance_scheme_cyclone_bootstrap_url=https://github.com/justinethier/cyclone-bootstrap
 
-united_scheme_cyclone_install() {
+nuance_scheme_cyclone_install() {
     if [ "$1" = stable ]; then
-        united_build_step_run "clone $united_scheme_cyclone_stable" united_net_git_clone "$united_scheme_cyclone_bootstrap_url" src "$united_scheme_cyclone_stable"
+        nuance_build_step_run "clone $nuance_scheme_cyclone_stable" nuance_net_git_clone "$nuance_scheme_cyclone_bootstrap_url" src "$nuance_scheme_cyclone_stable"
     else
-        united_build_step_run "install cyclone@stable to bootstrap" united_install_spec_ensure cyclone@stable
-        PATH=$UNITED_PREFIX/cyclone/stable/bin:$PATH
+        nuance_build_step_run "install cyclone@stable to bootstrap" nuance_install_spec_ensure cyclone@stable
+        PATH=$NUANCE_PREFIX/cyclone/stable/bin:$PATH
         export PATH
-        united_build_step_run "clone" united_net_git_clone "$united_scheme_cyclone_url" src
+        nuance_build_step_run "clone" nuance_net_git_clone "$nuance_scheme_cyclone_url" src
     fi
     cd src || exit 1
     # The generated C predates C23, the default of GCC 15. These flags
@@ -29,38 +29,38 @@ united_scheme_cyclone_install() {
         CYC_GCC_OPT_FLAGS="$CYC_GCC_OPT_FLAGS -fno-inline"
     fi
     export CYC_GCC_OPT_FLAGS
-    united_build_step_run "build" united_host_make_run -j"$(united_host_jobs_print)" PREFIX="$UNITED_ROOT"
-    united_build_step_run "install" united_host_make_run PREFIX="$UNITED_ROOT" install
+    nuance_build_step_run "build" nuance_host_make_run -j"$(nuance_host_jobs_print)" PREFIX="$NUANCE_ROOT"
+    nuance_build_step_run "install" nuance_host_make_run PREFIX="$NUANCE_ROOT" install
     if [ "$1" = stable ]; then
-        united_install_scheme_mark "$united_scheme_cyclone_stable"
+        nuance_install_scheme_mark "$nuance_scheme_cyclone_stable"
     else
-        united_install_scheme_mark "$(united_build_git_print_version)"
+        nuance_install_scheme_mark "$(nuance_build_git_print_version)"
     fi
 }
 
-united_scheme_cyclone_run() { "$UNITED_ROOT/bin/icyc" "$@"; }
+nuance_scheme_cyclone_run() { "$NUANCE_ROOT/bin/icyc" "$@"; }
 
 # Cyclone writes .c, .o, .so and .meta files next to each library it
-# compiles: work on copies under .united/, never in the sources.
-united_scheme_cyclone_exec() {
-    united_run_dirs_copy
-    mkdir -p "$UNITED_WORK/bin"
-    united_scheme_cyclone_program=$UNITED_WORK/bin/${UNITED_PROGRAM##*/}
-    cp "$UNITED_PROGRAM" "$united_scheme_cyclone_program"
-    united_scheme_cyclone_flags=$(UNITED_DIRS=$UNITED_COPIES; united_text_dirs_print_words -I)
+# compiles: work on copies under .nuance/, never in the sources.
+nuance_scheme_cyclone_exec() {
+    nuance_run_dirs_copy
+    mkdir -p "$NUANCE_WORK/bin"
+    nuance_scheme_cyclone_program=$NUANCE_WORK/bin/${NUANCE_PROGRAM##*/}
+    cp "$NUANCE_PROGRAM" "$nuance_scheme_cyclone_program"
+    nuance_scheme_cyclone_flags=$(NUANCE_DIRS=$NUANCE_COPIES; nuance_text_dirs_print_words -I)
     # Compile with the include flags only; the arguments are the program's.
-    if ! (eval "set -- $united_scheme_cyclone_flags"; "$UNITED_ROOT/bin/cyclone" "$@" "$united_scheme_cyclone_program") \
-            >"$UNITED_WORK/compile.log" 2>&1; then
-        cat "$UNITED_WORK/compile.log" >&2
+    if ! (eval "set -- $nuance_scheme_cyclone_flags"; "$NUANCE_ROOT/bin/cyclone" "$@" "$nuance_scheme_cyclone_program") \
+            >"$NUANCE_WORK/compile.log" 2>&1; then
+        cat "$NUANCE_WORK/compile.log" >&2
         return 1
     fi
-    "${united_scheme_cyclone_program%.*}" "$@"
+    "${nuance_scheme_cyclone_program%.*}" "$@"
 }
 
-united_scheme_cyclone_repl() {
-    united_run_dirs_copy
-    eval "set -- $(UNITED_DIRS=$UNITED_COPIES; united_text_dirs_print_words -I)"
-    united_scheme_cyclone_run "$@"
+nuance_scheme_cyclone_repl() {
+    nuance_run_dirs_copy
+    eval "set -- $(NUANCE_DIRS=$NUANCE_COPIES; nuance_text_dirs_print_words -I)"
+    nuance_scheme_cyclone_run "$@"
 }
 
-united_scheme_cyclone_version() { "$UNITED_ROOT/bin/cyclone" -v; }
+nuance_scheme_cyclone_version() { "$NUANCE_ROOT/bin/cyclone" -v; }

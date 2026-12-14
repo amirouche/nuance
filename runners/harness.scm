@@ -1,22 +1,22 @@
 ;; Appended to the program written by runners/generate.scm, which
-;; defines %united-scheme and %united-checks: a list of
+;; defines %nuance-scheme and %nuance-checks: a list of
 ;; (LIBRARY NAME THUNK). Portable across R7RS and R6RS (Chez).
 
-(define %united-passed 0)
-(define %united-failed 0)
+(define %nuance-passed 0)
+(define %nuance-failed 0)
 
-(define (%united-run check)
+(define (%nuance-run check)
   (let* ((library (car check))
          (name (cadr check))
          (thunk (car (cddr check)))
          ;; #t, or why it failed: (raised OBJECT) or (returned #f).
          (result (guard (exception
-                         (#t (list "raised" (%united-describe exception))))
+                         (#t (list "raised" (%nuance-describe exception))))
                    (if (thunk) #t (list "returned" #f))))
          (ok (eq? result #t)))
     (if ok
-        (set! %united-passed (+ %united-passed 1))
-        (set! %united-failed (+ %united-failed 1)))
+        (set! %nuance-passed (+ %nuance-passed 1))
+        (set! %nuance-failed (+ %nuance-failed 1)))
     (display (if ok "PASS " "FAIL "))
     (write library)
     (display " ")
@@ -30,16 +30,16 @@
       (newline))))
 
 (display "* ")
-(display %united-scheme)
+(display %nuance-scheme)
 (newline)
-(for-each %united-run %united-checks)
-(when (null? %united-checks)
+(for-each %nuance-run %nuance-checks)
+(when (null? %nuance-checks)
   (display "FAIL no ~check- exports found")
   (newline))
 (display "  ")
-(display %united-passed)
+(display %nuance-passed)
 (display " passed, ")
-(display %united-failed)
+(display %nuance-failed)
 (display " failed")
 (newline)
-(exit (if (and (= %united-failed 0) (> %united-passed 0)) 0 1))
+(exit (if (and (= %nuance-failed 0) (> %nuance-passed 0)) 0 1))

@@ -1,0 +1,24 @@
+#!/bin/sh
+# nuance: one command line, many Schemes.
+#
+# Written for any POSIX sh (dash, ash, bash, ksh, FreeBSD and NetBSD sh).
+set -u
+
+# Find the directory holding this script, following symbolic links,
+# so that `nuance` can be linked from anywhere on PATH.
+nuance_self=$0
+while [ -h "$nuance_self" ]; do
+    nuance_link=$(readlink "$nuance_self")
+    case $nuance_link in
+        /*) nuance_self=$nuance_link ;;
+        *) nuance_self=$(dirname "$nuance_self")/$nuance_link ;;
+    esac
+done
+NUANCE_HOME=$(cd "$(dirname "$nuance_self")" && pwd -P)
+NUANCE_SELF=$NUANCE_HOME/nuance
+unset nuance_self nuance_link
+
+. "$NUANCE_HOME/lib/home.sh"
+. "$NUANCE_HOME/lib/common.sh"
+
+nuance_cli_arguments_dispatch "$@"

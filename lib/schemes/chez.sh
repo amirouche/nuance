@@ -1,44 +1,44 @@
 # Chez Scheme: https://github.com/cisco/ChezScheme
-united_scheme_chez_stable=v10.4.1
-united_scheme_chez_url=https://github.com/cisco/ChezScheme
+nuance_scheme_chez_stable=v10.4.1
+nuance_scheme_chez_url=https://github.com/cisco/ChezScheme
 
-united_scheme_chez_install() {
+nuance_scheme_chez_install() {
     if [ "$1" = stable ]; then
-        united_build_step_run "clone $united_scheme_chez_stable" united_net_git_clone "$united_scheme_chez_url" src "$united_scheme_chez_stable"
+        nuance_build_step_run "clone $nuance_scheme_chez_stable" nuance_net_git_clone "$nuance_scheme_chez_url" src "$nuance_scheme_chez_stable"
     else
-        united_build_step_run "clone" united_net_git_clone "$united_scheme_chez_url" src
+        nuance_build_step_run "clone" nuance_net_git_clone "$nuance_scheme_chez_url" src
     fi
     cd src || exit 1
     # configure defaults to gcc on some systems, e.g. FreeBSD where the
     # compiler is clang: use the system's cc unless CC says otherwise.
-    united_build_step_run "configure" ./configure --threads --disable-x11 --disable-curses \
-        --installprefix="$UNITED_ROOT" CC="${CC:-cc}"
-    united_build_step_run "build" united_host_make_run -j"$(united_host_jobs_print)"
-    united_build_step_run "install" united_host_make_run install
+    nuance_build_step_run "configure" ./configure --threads --disable-x11 --disable-curses \
+        --installprefix="$NUANCE_ROOT" CC="${CC:-cc}"
+    nuance_build_step_run "build" nuance_host_make_run -j"$(nuance_host_jobs_print)"
+    nuance_build_step_run "install" nuance_host_make_run install
     if [ "$1" = stable ]; then
-        united_install_scheme_mark "$united_scheme_chez_stable"
+        nuance_install_scheme_mark "$nuance_scheme_chez_stable"
     else
-        united_install_scheme_mark "git-$(git rev-parse --short HEAD)"
+        nuance_install_scheme_mark "git-$(git rev-parse --short HEAD)"
     fi
 }
 
-united_scheme_chez_run() { "$UNITED_ROOT/bin/scheme" "$@"; }
+nuance_scheme_chez_run() { "$NUANCE_ROOT/bin/scheme" "$@"; }
 
 # --libdirs replaces the default search path, which is only ".".
-united_scheme_chez_exec() {
-    if [ -n "$UNITED_DIRS" ]; then
-        united_scheme_chez_run --libdirs "$UNITED_DIRS" --program "$UNITED_PROGRAM" "$@"
+nuance_scheme_chez_exec() {
+    if [ -n "$NUANCE_DIRS" ]; then
+        nuance_scheme_chez_run --libdirs "$NUANCE_DIRS" --program "$NUANCE_PROGRAM" "$@"
     else
-        united_scheme_chez_run --program "$UNITED_PROGRAM" "$@"
+        nuance_scheme_chez_run --program "$NUANCE_PROGRAM" "$@"
     fi
 }
 
-united_scheme_chez_repl() {
-    if [ -n "$UNITED_DIRS" ]; then
-        united_scheme_chez_run --libdirs "$UNITED_DIRS"
+nuance_scheme_chez_repl() {
+    if [ -n "$NUANCE_DIRS" ]; then
+        nuance_scheme_chez_run --libdirs "$NUANCE_DIRS"
     else
-        united_scheme_chez_run
+        nuance_scheme_chez_run
     fi
 }
 
-united_scheme_chez_version() { united_scheme_chez_run --version; }
+nuance_scheme_chez_version() { nuance_scheme_chez_run --version; }

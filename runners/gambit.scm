@@ -5,12 +5,12 @@
         (scheme file)
         (scheme process-context))
 
-(define %united-prelude
+(define %nuance-prelude
   '((scheme base) (scheme write) (scheme process-context)))
 
 ;; Make R7RS error objects readable in reports.
-(define %united-describe
-  '(define (%united-describe exception)
+(define %nuance-describe
+  '(define (%nuance-describe exception)
      (if (error-object? exception)
          (cons (error-object-message exception)
                (error-object-irritants exception))

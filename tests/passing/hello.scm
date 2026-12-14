@@ -1,7 +1,7 @@
-(import (united base))
+(import (nuance base))
 
 
-(display "Hello united Scheme world!\n")
+(display "Hello nuance Scheme world!\n")
 (display "#;> (command-line)\n")
 (display (command-line))
 (newline)
