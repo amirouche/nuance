@@ -1,17 +1,17 @@
-(define-module united/base
+(define-module nuance/base
   (import (scheme base)
           (scheme write)
           (scheme process-context))
   (export display newline command-line
-          ~check-united-base-000
-          ~check-united-base-001
-          ~check-united-base-002
+          ~check-nuance-base-000
+          ~check-nuance-base-001
+          ~check-nuance-base-002
           magic-number)
 
   ;; STklos 2.10 resolves include against the load path; later versions
   ;; resolve it against the library's directory, as R7RS suggests.
   (cond-expand
-   (almost-r7rs (include "united/body.scm"))
+   (almost-r7rs (include "nuance/body.scm"))
    (else (include "body.scm"))))
 
-(provide "united/base")
+(provide "nuance/base")

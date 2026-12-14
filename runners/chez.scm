@@ -3,13 +3,13 @@
 ;; found in the same directories.
 (import (chezscheme))
 
-(define %united-prelude '((chezscheme)))
+(define %nuance-prelude '((chezscheme)))
 
 (define get-environment-variable getenv)
 
 ;; Make conditions readable in reports.
-(define %united-describe
-  '(define (%united-describe exception)
+(define %nuance-describe
+  '(define (%nuance-describe exception)
      (if (condition? exception)
          (call-with-string-output-port
           (lambda (port) (display-condition exception port)))

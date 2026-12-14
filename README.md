@@ -1,4 +1,4 @@
-# united.scheme.rs
+# nuance
 
 <div align="center">
  · Frontend for several Scheme implementations · One CLI, many schemes ·
@@ -14,7 +14,7 @@
   <img src="hero.png" />
 </div>
 
-`united` installs Scheme implementations side by side and runs your
+`nuance` installs Scheme implementations side by side and runs your
 library's checks on each of them. It is a POSIX shell script for Linux,
 the BSDs and macOS; it builds each Scheme from source (Larceny comes as
 upstream's binaries) into one prefix, without root once the system
@@ -28,52 +28,52 @@ platform: see [docs/support.md](docs/support.md).
 ## Getting started
 
 Install the system packages for the Schemes you want (here with apt;
-`united deps` prints the list for your system), then build them:
+`nuance deps` prints the list for your system), then build them:
 
 ```sh
-git clone https://github.com/amirouche/united.scheme.rs.git
-cd united.scheme.rs
-sudo apt-get install $(./united deps chibi chez chicken)
-./united install chibi chez chicken
-./united chibi exec tests/passing/ tests/passing/hello.scm -- azul 2006
-./united all check tests/passing/
+git clone https://github.com/amirouche/nuance.git
+cd nuance
+sudo apt-get install $(./nuance deps chibi chez chicken)
+./nuance install chibi chez chicken
+./nuance chibi exec tests/passing/ tests/passing/hello.scm -- azul 2006
+./nuance all check tests/passing/
 ```
 
-`./united shell` starts your shell with `united` and the installed
+`./nuance shell` starts your shell with `nuance` and the installed
 Schemes on `PATH`.
 
-If a build fails, `united` prints the end of the log, the system
+If a build fails, `nuance` prints the end of the log, the system
 packages to install, and where to report the problem.
 
 ## Usage
 
 ```
-united shell [-- COMMAND ...]       start $SHELL (or COMMAND) with united on PATH
-united available [--all | CHANNEL]  list the Schemes this machine supports
-united installed                    list installed Schemes
-united install [--force] SCHEME[@CHANNEL] ...
+nuance shell [-- COMMAND ...]       start $SHELL (or COMMAND) with nuance on PATH
+nuance available [--all | CHANNEL]  list the Schemes this machine supports
+nuance installed                    list installed Schemes
+nuance install [--force] SCHEME[@CHANNEL] ...
                                     build and install (CHANNEL: stable, git)
-united prefix                       print the install prefix
-united os                           print the detected OS family
-united deps [SCHEME ...]            print the system packages to build them
-united SCHEME[@CHANNEL] exec [DIRECTORY ...] PROGRAM [-- ARGUMENT ...]
-united SCHEME[@CHANNEL] repl [DIRECTORY ...]
-united SCHEME[@CHANNEL] check [DIRECTORY ...]
-united SCHEME[@CHANNEL] version
-united SCHEME[@CHANNEL] run [ARGUMENT ...]   run the raw implementation
-united all check [DIRECTORY ...]
+nuance prefix                       print the install prefix
+nuance os                           print the detected OS family
+nuance deps [SCHEME ...]            print the system packages to build them
+nuance SCHEME[@CHANNEL] exec [DIRECTORY ...] PROGRAM [-- ARGUMENT ...]
+nuance SCHEME[@CHANNEL] repl [DIRECTORY ...]
+nuance SCHEME[@CHANNEL] check [DIRECTORY ...]
+nuance SCHEME[@CHANNEL] version
+nuance SCHEME[@CHANNEL] run [ARGUMENT ...]   run the raw implementation
+nuance all check [DIRECTORY ...]
 ```
 
 | Variable | Meaning |
 |---|---|
-| `UNITED_PREFIX` | install prefix (default `~/.local/opt/united`) |
-| `UNITED_JOBS` | parallel build jobs (default: number of CPUs) |
-| `UNITED_VERBOSE` | if set, show build output as well as logging it |
-| `UNITED_KEEP_BUILD` | if set, keep build trees under the prefix |
+| `NUANCE_PREFIX` | install prefix (default `~/.local/opt/nuance`) |
+| `NUANCE_JOBS` | parallel build jobs (default: number of CPUs) |
+| `NUANCE_VERBOSE` | if set, show build output as well as logging it |
+| `NUANCE_KEEP_BUILD` | if set, keep build trees under the prefix |
 
 Installs live in `PREFIX/SCHEME/CHANNEL/`, shared by all projects, with
 commands `SCHEME` and `SCHEME-git` in `PREFIX/bin`. Generated and
-compiled files go to `.united/` in the current directory. Installing
+compiled files go to `.nuance/` in the current directory. Installing
 again replaces an install, and keeps the old one if the build fails.
 There is no uninstall command: delete `PREFIX/SCHEME`.
 
@@ -97,16 +97,16 @@ One `.sld` file is not enough for every implementation:
 | guile | `include` is resolved against the load path: use `include-from-path` with the path from the directory, under `cond-expand` |
 | stklos 2.10 | the same: add a `NAME.stk` that includes the path from the directory |
 
-`tests/passing/united/` shows all three around one `body.scm`. A library
+`tests/passing/nuance/` shows all three around one `body.scm`. A library
 without `include` needs only the Chez file.
 
-Where `united` differs from the implementation you get elsewhere:
+Where `nuance` differs from the implementation you get elsewhere:
 
 - **Guile is patched** to accept `(rename FROM TO)` in exports. A
   library that renames an export passes here and fails on an unpatched
   Guile.
 - **Racket** libraries are loaded through generated `.rkt` files, and
-  **Gerbil** ones through generated `.ss` files, in `.united/`.
+  **Gerbil** ones through generated `.ss` files, in `.nuance/`.
 - **Gerbil** `exec` cannot pass arguments to a program.
 - **MIT** and **Gerbil**: `(command-line)` includes the implementation's
   own arguments.
@@ -115,10 +115,10 @@ Where `united` differs from the implementation you get elsewhere:
 
 The packages are listed per system in [deps/](deps/): `deps/base` for
 every build, plus `deps/SCHEME`. Each file says which of its lines have
-been verified. `united deps SCHEME ...` prints the packages for the
+been verified. `nuance deps SCHEME ...` prints the packages for the
 system you are on:
 
-| System (`united os`) | Install with |
+| System (`nuance os`) | Install with |
 |---|---|
 | debian (and Ubuntu) | `apt-get install` |
 | fedora | `dnf install` |
@@ -138,27 +138,27 @@ are pinned by tag, or not at all for the git channels.
 
 ## One file
 
-`tools/bundle.sh` writes `dist/united.sh`, all of `united` in a single
+`tools/bundle.sh` writes `dist/nuance.sh`, all of `nuance` in a single
 file that needs nothing beside it:
 
 ```sh
 tools/bundle.sh
-sh dist/united.sh help
+sh dist/nuance.sh help
 ```
 
 It is generated: change the sources, not that file.
 
 ## Container image
 
-The image holds every stable Scheme that `united` supports on Debian
+The image holds every stable Scheme that `nuance` supports on Debian
 (amd64), a C compiler, and none of the other build dependencies. Build
 it, then check the libraries in the current directory:
 
 ```sh
-docker build -t united .
-docker run --rm -v "$PWD:/work" united united all check .
+docker build -t nuance .
+docker run --rm -v "$PWD:/work" nuance nuance all check .
 ```
 
 The `container` workflow, run by hand, publishes it as
-`ghcr.io/amirouche/united.scheme.rs`. Checks write `.united/` into the
+`ghcr.io/amirouche/nuance`. Checks write `.nuance/` into the
 mounted directory, owned by the container's user (root by default).

@@ -1,5 +1,5 @@
 # System packages needed to build any Scheme, per OS family (see
-# `united os`). Format: FAMILY PACKAGE ...
+# `nuance os`). Format: FAMILY PACKAGE ...
 #
 # CI shows these sufficient on bare systems: debian (also for ubuntu),
 # fedora, alpine, freebsd, and on GitHub's macOS runner, which has

@@ -5,7 +5,7 @@ name: check
 # skipped by tests/ci.sh. Stable versions on every push; the weekly
 # run, or a manual run with "git" checked, also builds git channels.
 # Keep the scheme lists in sync with lib/schemes/. Gerbil is built on
-# Linux only: united does not support it elsewhere.
+# Linux only: nuance does not support it elsewhere.
 # Jobs stop after 4 hours (6 with git channels, GitHub's maximum).
 
 on:
@@ -59,7 +59,7 @@ jobs:
       - name: Build and self test
         # The prefix lives in the checkout so the logs outlive the container.
         run: |
-          docker run --rm -v "$PWD:/src" -w /src -e UNITED_PREFIX=/src/.prefix \
+          docker run --rm -v "$PWD:/src" -w /src -e NUANCE_PREFIX=/src/.prefix \
             "${{ matrix.image }}" sh tests/ci.sh --deps $GIT_FLAG ${{ matrix.scheme }}
       - name: Keep build logs
         if: failure()
@@ -68,7 +68,7 @@ jobs:
           name: logs-${{ strategy.job-index }}-${{ matrix.scheme }}
           path: |
             .prefix/log/
-            .united/
+            .nuance/
           if-no-files-found: ignore
 
   macos:
@@ -101,7 +101,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: logs-macos-${{ matrix.scheme }}
-          path: ~/.local/opt/united/log/
+          path: ~/.local/opt/nuance/log/
           if-no-files-found: ignore
 
   freebsd:
@@ -133,7 +133,7 @@ jobs:
           usesh: true
           envs: GIT_FLAG
           # The prefix lives in the checkout, which is copied back.
-          run: UNITED_PREFIX=$PWD/.prefix sh tests/ci.sh --deps $GIT_FLAG ${{ matrix.scheme }}
+          run: NUANCE_PREFIX=$PWD/.prefix sh tests/ci.sh --deps $GIT_FLAG ${{ matrix.scheme }}
       - name: Keep build logs
         if: failure()
         uses: actions/upload-artifact@v4
@@ -141,7 +141,7 @@ jobs:
           name: logs-freebsd-${{ matrix.scheme }}
           path: |
             .prefix/log/
-            .united/
+            .nuance/
           if-no-files-found: ignore
 
   # The single file made by tools/bundle.sh, copied away from the
@@ -162,13 +162,13 @@ jobs:
           - guile
     steps:
       - uses: actions/checkout@v4
-      - name: Generate united.sh
+      - name: Generate nuance.sh
         run: sh tools/bundle.sh
       - name: Build and self test
         run: |
-          docker run --rm -v "$PWD:/src" -w /src -e UNITED_PREFIX=/src/.prefix \
-            "${{ matrix.image }}" sh -c "cp dist/united.sh /usr/local/bin/united &&
-              UNITED=/usr/local/bin/united sh tests/ci.sh --deps ${{ matrix.scheme }}"
+          docker run --rm -v "$PWD:/src" -w /src -e NUANCE_PREFIX=/src/.prefix \
+            "${{ matrix.image }}" sh -c "cp dist/nuance.sh /usr/local/bin/nuance &&
+              NUANCE=/usr/local/bin/nuance sh tests/ci.sh --deps ${{ matrix.scheme }}"
 
   # The container image: build and self test, publish nothing (see
   # container.yaml).
@@ -179,8 +179,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build
-        run: docker build --build-arg "UNITED_COMMIT=${GITHUB_SHA}" -t united .
+        run: docker build --build-arg "NUANCE_COMMIT=${GITHUB_SHA}" -t nuance .
       - name: Self test
-        run: sh docker/test.sh united
+        run: sh docker/test.sh nuance
       - name: Size
-        run: docker image ls united
+        run: docker image ls nuance
