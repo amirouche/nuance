@@ -1,0 +1,19 @@
+Gambit's ___closefrom falls back to syscall(SYS_close_range, ...) when
+the closefrom() function is missing, but os_setup.c never includes
+<sys/syscall.h>, where SYS_close_range is defined. glibc pulls the
+macro in through other headers; musl (Alpine) does not, so the build
+fails with "'SYS_close_range' undeclared". Include the header on
+Linux. Still the case in Gambit v4.9.8 and main as of 2026-12.
+
+--- a/lib/os_setup.c
++++ b/lib/os_setup.c
+@@ -238,6 +238,9 @@
+ 
+ #elif defined(USE_SYS_close_range)
+ 
++#if defined(__linux__)
++#include <sys/syscall.h>
++#endif
+   return syscall (SYS_close_range, start_fd, ~0U, 0);
+ 
+ #elif defined(USE_fcntl) && defined(F_CLOSEM)

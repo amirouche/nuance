@@ -2,6 +2,10 @@
 nuance_scheme_gambit_stable=v4.9.8
 nuance_scheme_gambit_url=https://github.com/gambit/gambit
 
+nuance_scheme_gambit_patch_apply() {
+    nuance_home_file_print lib/patches/gambit-sys-close-range.patch | patch -p1
+}
+
 nuance_scheme_gambit_install() {
     if [ "$1" = stable ]; then
         nuance_build_step_run "clone $nuance_scheme_gambit_stable" nuance_net_git_clone "$nuance_scheme_gambit_url" src "$nuance_scheme_gambit_stable"
@@ -9,6 +13,7 @@ nuance_scheme_gambit_install() {
         nuance_build_step_run "clone" nuance_net_git_clone "$nuance_scheme_gambit_url" src
     fi
     cd src || exit 1
+    nuance_build_step_run "patch SYS_close_range header" nuance_scheme_gambit_patch_apply
     # Pin the C standard and demote GCC 14+'s default errors; the
     # helper keeps only the flags the compiler accepts.
     nuance_build_step_run "configure" ./configure --prefix="$NUANCE_ROOT" --enable-single-host \
