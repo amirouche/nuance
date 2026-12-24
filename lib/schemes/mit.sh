@@ -40,7 +40,13 @@ nuance_scheme_mit_install() {
         cd src/src || exit 1
         nuance_build_step_run "setup" ./Setup.sh
     fi
-    nuance_build_step_run "configure" ./configure --prefix="$NUANCE_ROOT" --without-x
+    # MIT Scheme's C mixes K&R definitions (implicit int, old-style
+    # functions) with C99 (for-loop declarations). GCC 14 turned
+    # -Wimplicit-int, -Wimplicit-function-declaration and
+    # -Wreturn-mismatch into errors by default; demote them back to
+    # warnings so the old code builds.
+    nuance_build_step_run "configure" ./configure --prefix="$NUANCE_ROOT" --without-x \
+        CFLAGS="${CFLAGS:--g -O2} -std=gnu17 -Wno-error=implicit-int -Wno-error=implicit-function-declaration -Wno-error=return-mismatch -Wno-error=old-style-definition"
     # The microcode builds with -Werror, which newer compilers trip on.
     nuance_build_step_run "drop -Werror" sh -c \
         'sed "s/ -Werror / /g; s/ -Werror\$//" microcode/Makefile >microcode/Makefile.tmp &&

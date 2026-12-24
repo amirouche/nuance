@@ -1,13 +1,13 @@
 # System packages for gauche, in addition to deps/base.
-# The git channel also needs autoconf (verified on debian only).
+# The git channel also needs the autotools (verified on debian only).
 # CI shows these sufficient on bare systems, for stable: debian, fedora, alpine,
 # freebsd, and on GitHub's macOS runner. Other lines are unverified.
-debian  zlib1g-dev autoconf
-fedora  zlib-devel autoconf
-alpine  zlib-dev autoconf
-arch    zlib autoconf
-suse    zlib-devel autoconf
-macos   autoconf
-freebsd autoconf
-openbsd autoconf%2.72
-netbsd  autoconf
+debian  zlib1g-dev autoconf automake libtool
+fedora  zlib-devel autoconf automake libtool
+alpine  zlib-dev autoconf automake libtool
+arch    zlib autoconf automake libtool
+suse    zlib-devel autoconf automake libtool
+macos   autoconf automake libtool
+freebsd autoconf automake libtool
+openbsd autoconf%2.72 automake%1.16 libtool
+netbsd  autoconf automake libtool
