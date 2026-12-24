@@ -1,6 +1,8 @@
 # System packages for gambit, in addition to deps/base.
 # Its build may regenerate configure, which needs autoconf. patch
-# applies lib/patches/gambit-*.patch.
+# applies lib/patches/gambit-*.patch; the macOS runner ships BSD patch
+# and Homebrew has no "patch" formula (it is "gpatch" there), so the
+# macos line leaves it out, like deps/guile.
 # CI shows these sufficient on bare systems, for stable: debian, fedora, alpine,
 # freebsd, and on GitHub's macOS runner. Other lines are unverified.
 debian  autoconf patch
@@ -8,7 +10,7 @@ fedora  autoconf patch
 alpine  autoconf patch
 arch    autoconf patch
 suse    autoconf patch
-macos   autoconf patch
+macos   autoconf
 freebsd autoconf patch
 openbsd autoconf%2.72 patch
 netbsd  autoconf patch
