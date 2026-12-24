@@ -1,13 +1,14 @@
 # System packages for gambit, in addition to deps/base.
-# Its build may regenerate configure, which needs autoconf.
+# Its build may regenerate configure, which needs autoconf. patch
+# applies lib/patches/gambit-*.patch.
 # CI shows these sufficient on bare systems, for stable: debian, fedora, alpine,
 # freebsd, and on GitHub's macOS runner. Other lines are unverified.
-debian  autoconf
-fedora  autoconf
-alpine  autoconf
-arch    autoconf
-suse    autoconf
-macos   autoconf
-freebsd autoconf
-openbsd autoconf%2.72
-netbsd  autoconf
+debian  autoconf patch
+fedora  autoconf patch
+alpine  autoconf patch
+arch    autoconf patch
+suse    autoconf patch
+macos   autoconf patch
+freebsd autoconf patch
+openbsd autoconf%2.72 patch
+netbsd  autoconf patch
