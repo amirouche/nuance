@@ -19,13 +19,13 @@ nuance_scheme_racket_install() {
         cd "racket-$nuance_scheme_racket_stable/src" || exit 1
         # On macOS, --prefix needs --enable-macprefix.
         # CFLAGS pins the C standard and demotes GCC 14+'s default
-        # errors, as in mit.sh: rolling CI images update the compiler.
+        # errors; the helper keeps only the flags the compiler accepts.
         if [ "$(uname -s)" = Darwin ]; then
             nuance_build_step_run "configure" ./configure --prefix="$NUANCE_ROOT" --enable-macprefix \
-                CFLAGS="${CFLAGS:--g -O2} -std=gnu17 -Wno-error=implicit-int -Wno-error=implicit-function-declaration -Wno-error=return-mismatch -Wno-error=old-style-definition"
+                CFLAGS="${CFLAGS:--g -O2}$(nuance_host_cflags_demote_print)"
         else
             nuance_build_step_run "configure" ./configure --prefix="$NUANCE_ROOT" \
-                CFLAGS="${CFLAGS:--g -O2} -std=gnu17 -Wno-error=implicit-int -Wno-error=implicit-function-declaration -Wno-error=return-mismatch -Wno-error=old-style-definition"
+                CFLAGS="${CFLAGS:--g -O2}$(nuance_host_cflags_demote_print)"
         fi
         nuance_build_step_run "build" nuance_host_make_run -j"$(nuance_host_jobs_print)"
         nuance_build_step_run "install" nuance_host_make_run install

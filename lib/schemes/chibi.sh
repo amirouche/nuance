@@ -11,9 +11,9 @@ nuance_scheme_chibi_install() {
     cd src || exit 1
     # The Makefile appends $(CFLAGS) after its own flags (XCFLAGS in
     # Makefile.detect). Pin the C standard and demote GCC 14+'s default
-    # errors, as in mit.sh: rolling CI images update the compiler.
+    # errors; the helper keeps only the flags the compiler accepts.
     nuance_build_step_run "build" nuance_host_make_run -j"$(nuance_host_jobs_print)" PREFIX="$NUANCE_ROOT" \
-        CFLAGS="${CFLAGS:+$CFLAGS }-std=gnu17 -Wno-error=implicit-int -Wno-error=implicit-function-declaration -Wno-error=return-mismatch -Wno-error=old-style-definition"
+        CFLAGS="${CFLAGS:+$CFLAGS }$(nuance_host_cflags_demote_print)"
     nuance_build_step_run "install" nuance_host_make_run PREFIX="$NUANCE_ROOT" install
     if [ "$1" = stable ]; then
         nuance_install_scheme_mark "$nuance_scheme_chibi_stable"

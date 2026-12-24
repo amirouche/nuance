@@ -19,10 +19,10 @@ nuance_scheme_gauche_install() {
         cd src || exit 1
         nuance_build_step_run "generate" ./DIST gen
     fi
-    # Pin the C standard and demote GCC 14+'s default errors, as in
-    # mit.sh: rolling CI images update the compiler underneath us.
+    # Pin the C standard and demote GCC 14+'s default errors; the
+    # helper keeps only the flags the compiler accepts.
     nuance_build_step_run "configure" ./configure --prefix="$NUANCE_ROOT" \
-        CFLAGS="${CFLAGS:--g -O2} -std=gnu17 -Wno-error=implicit-int -Wno-error=implicit-function-declaration -Wno-error=return-mismatch -Wno-error=old-style-definition"
+        CFLAGS="${CFLAGS:--g -O2}$(nuance_host_cflags_demote_print)"
     nuance_build_step_run "build" nuance_host_make_run -j"$(nuance_host_jobs_print)"
     nuance_build_step_run "install" nuance_host_make_run install
     if [ "$1" = stable ]; then

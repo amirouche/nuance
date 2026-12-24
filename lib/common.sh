@@ -158,6 +158,26 @@ nuance_host_jobs_print() {
     fi
 }
 
+# CFLAGS suffix that pins the C standard and demotes the warnings GCC
+# 14+ turned into errors by default. Only flags the compiler accepts
+# are kept: GCC 13 and older reject -Wno-error=return-mismatch
+# outright ("no option '-Wreturn-mismatch'").
+nuance_host_cflags_demote_print() {
+    set -- -std=gnu17 \
+        -Wno-error=implicit-int \
+        -Wno-error=implicit-function-declaration \
+        -Wno-error=return-mismatch \
+        -Wno-error=old-style-definition
+    _nuance_cflags=
+    for _nuance_flag do
+        if printf 'int main(void) { return 0; }\n' \
+            | "${CC:-cc}" "$_nuance_flag" -x c -c -o /dev/null - 2>/dev/null; then
+            _nuance_cflags="$_nuance_cflags $_nuance_flag"
+        fi
+    done
+    printf '%s' "$_nuance_cflags"
+}
+
 nuance_host_command_check() { command -v "$1" >/dev/null 2>&1; }
 
 # GNU make: called gmake on the BSDs.
