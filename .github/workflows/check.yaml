@@ -55,7 +55,7 @@ jobs:
           - sagittarius
           - stklos
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build and self test
         # The prefix lives in the checkout so the logs outlive the container.
         run: |
@@ -63,7 +63,7 @@ jobs:
             "${{ matrix.image }}" sh tests/ci.sh --deps $GIT_FLAG ${{ matrix.scheme }}
       - name: Keep build logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: logs-${{ strategy.job-index }}-${{ matrix.scheme }}
           path: |
@@ -93,12 +93,12 @@ jobs:
           - sagittarius
           - stklos
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build and self test
         run: sh tests/ci.sh --deps $GIT_FLAG ${{ matrix.scheme }}
       - name: Keep build logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: logs-macos-${{ matrix.scheme }}
           path: ~/.local/opt/nuance/log/
@@ -126,7 +126,7 @@ jobs:
           - sagittarius
           - stklos
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build and self test
         uses: vmactions/freebsd-vm@v1
         with:
@@ -136,7 +136,7 @@ jobs:
           run: NUANCE_PREFIX=$PWD/.prefix sh tests/ci.sh --deps $GIT_FLAG ${{ matrix.scheme }}
       - name: Keep build logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: logs-freebsd-${{ matrix.scheme }}
           path: |
@@ -161,7 +161,7 @@ jobs:
           - chibi
           - guile
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Generate nuance.sh
         run: sh tools/bundle.sh
       - name: Build and self test
@@ -177,7 +177,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.git) && 360 || 240 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build
         run: docker build --build-arg "NUANCE_COMMIT=${GITHUB_SHA}" -t nuance .
       - name: Self test
