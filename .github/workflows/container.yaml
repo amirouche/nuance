@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE: ghcr.io/amirouche/nuance
+  # Follow the repository name, so renaming the repo does not break the push.
+  IMAGE: ghcr.io/${{ github.repository }}
 
 jobs:
   container:
