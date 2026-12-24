@@ -11,8 +11,12 @@ nuance_scheme_chez_install() {
     cd src || exit 1
     # configure defaults to gcc on some systems, e.g. FreeBSD where the
     # compiler is clang: use the system's cc unless CC says otherwise.
+    # CFLAGS+= appends to the flags configure computes itself. Pin the
+    # C standard and demote GCC 14+'s default errors, as in mit.sh:
+    # rolling CI images update the compiler underneath us.
     nuance_build_step_run "configure" ./configure --threads --disable-x11 --disable-curses \
-        --installprefix="$NUANCE_ROOT" CC="${CC:-cc}"
+        --installprefix="$NUANCE_ROOT" CC="${CC:-cc}" \
+        'CFLAGS+=-std=gnu17 -Wno-error=implicit-int -Wno-error=implicit-function-declaration -Wno-error=return-mismatch -Wno-error=old-style-definition'
     nuance_build_step_run "build" nuance_host_make_run -j"$(nuance_host_jobs_print)"
     nuance_build_step_run "install" nuance_host_make_run install
     if [ "$1" = stable ]; then
